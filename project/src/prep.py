@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -78,7 +77,7 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     result = df.copy()
     result["month_name"] = result["dteday"].dt.month_name()
     result["day_of_week"] = result["dteday"].dt.day_name()
-    result["is_weekend"] = (result["dteday"].dt.dayofweek >= 5).astype("int8")
+    result["is_weekend"] = (result["dteday"].dt.day_of_week >= 5).astype("int8")
     result["rush_hour"] = result["hr"].isin([7, 8, 9, 16, 17, 18]).astype("int8")
     return result
 
